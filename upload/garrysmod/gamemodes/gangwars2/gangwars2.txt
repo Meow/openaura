@@ -1,0 +1,7 @@
+"gangwars2"
+{
+	"base"		"openaura"
+	"title"		"Gang Wars 2"
+	"maps"		""
+	"menusystem"	"1"
+}

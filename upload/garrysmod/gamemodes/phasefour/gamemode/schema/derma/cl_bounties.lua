@@ -113,7 +113,7 @@ function PANEL:Rebuild()
 	function okayButton.DoClick(okayButton)
 		openAura:StartDataStream( "BountyAdd", {
 			name = textEntry:GetValue(),
-			bounty = bountySlider:GetValue()
+			bounty = math.Round( bountySlider:GetValue() ) -- gmod13 patch
 		} );
 	end;
 	

@@ -1,0 +1,7 @@
+"openaura"
+{
+	"base"		"sandbox"
+	"title"		"OpenAura"
+	"maps"		""
+	"menusystem"	"0"
+}

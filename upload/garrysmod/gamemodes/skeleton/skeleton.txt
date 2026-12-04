@@ -1,0 +1,7 @@
+"skeleton"
+{
+	"base"		"openaura"
+	"title"		"Skeleton"
+	"maps"		""
+	"menusystem"	"1"
+}

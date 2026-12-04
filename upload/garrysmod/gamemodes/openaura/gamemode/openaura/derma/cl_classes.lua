@@ -158,7 +158,7 @@ function PANEL:Init()
 		self.spawnIcon = vgui.Create("SpawnIcon", self);
 		self.spawnIcon:SetModel(info.model, info.skin);
 		self.spawnIcon:SetToolTip(self.class.description);
-		self.spawnIcon:SetIconSize(32);
+		self.spawnIcon:SetSize(32, 32); -- gmod13 patch
 	else
 		self.spawnIcon = vgui.Create("DImageButton", self);
 		self.spawnIcon:SetToolTip(self.class.description);

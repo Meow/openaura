@@ -12,10 +12,15 @@ Derma_Hook(PANEL, "ApplySchemeSettings", "Scheme", "VoiceNotify");
 -- Called when the panel is initialized.
 function PANEL:Init()
 	self.LabelName = vgui.Create("DLabel", self);
+	self:Dock(BOTTOM); -- gmod13 patch
+	self:DockMargin(0, 2, 50, 2);
 end;
 
 -- A function to set up the panel.
 function PANEL:Setup(player)
+	self.ply = player; -- gmod13 patch
+	self.plyIndex = player:EntIndex();
+	
 	if ( !openAura.player:DoesRecognise(player, RECOGNISE_TOTAL) ) then
 		local unrecognisedName, usedPhysDesc = openAura.player:GetUnrecognisedName(player);
 		
@@ -41,6 +46,16 @@ function PANEL:Setup(player)
 	end;
 	
 	self:InvalidateLayout();
+end;
+
+function PANEL:Think() -- gmod13 patch
+	if (self.fadeAnim) then
+		self.fadeAnim:Run();
+	end;
+end;
+
+function PANEL:FadeOut(animation, delta, data) -- gmod13 patch
+	self:Remove();
 end;
 
 derma.DefineControl("VoiceNotify", "", PANEL, "DPanel");

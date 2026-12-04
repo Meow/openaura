@@ -831,7 +831,7 @@ if (SERVER) then
 	
 	-- A function to make an entity decay.
 	function openAura.entity:Decay(entity, seconds, Callback)
-		local r, g, b, a = entity:GetColor();
+		local r, g, b, a = entity:GetColor():Unpack(); -- gmod13 patch
 		local subtract = math.ceil(a / seconds);
 		local index = tostring( {} );
 		local alpha = a;
@@ -848,7 +848,7 @@ if (SERVER) then
 			alpha = alpha - subtract;
 			
 			if ( IsValid(entity) ) then
-				local r, g, b, a = entity:GetColor();
+				local r, g, b, a = entity:GetColor():Unpack(); -- gmod13 patch
 				local decayed = math.Clamp(math.ceil(alpha), 0, 255);
 				
 				if (a <= 0) then
@@ -1046,7 +1046,7 @@ if (SERVER) then
 	end;
 else
 	function openAura.entity:Decay(entity, seconds, Callback)
-		local r, g, b, a = entity:GetColor();
+		local r, g, b, a = entity:GetColor():Unpack(); -- gmod13 patch
 		local subtract = math.ceil(a / seconds);
 		local index = tostring( {} );
 		local alpha = a;
@@ -1061,7 +1061,7 @@ else
 			alpha = alpha - subtract;
 			
 			if ( IsValid(entity) ) then
-				local r, g, b, a = entity:GetColor();
+				local r, g, b, a = entity:GetColor():Unpack(); -- gmod13 patch
 				local decayed = math.Clamp(math.ceil(alpha), 0, 255);
 				
 				if (a <= 0) then

@@ -12,7 +12,7 @@ function ENT:Draw()
 	self:DrawModel();
 	
 	local smokeChargeTime = self:GetDTFloat("smokeCharge");
-	local r, g, b, a = self:GetColor();
+	local r, g, b, a = self:GetColor():Unpack(); -- gmod13 patch
 	local flashTime = self:GetDTFloat("flash");
 	local position = self:GetPos();
 	local forward = self:GetForward() * -4;

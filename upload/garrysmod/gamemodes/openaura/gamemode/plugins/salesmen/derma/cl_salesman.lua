@@ -283,10 +283,10 @@ function PANEL:Think()
 	openAura.salesman.showChatBubble = (self.showChatBubble:GetChecked() == true);
 	openAura.salesman.buyInShipments = (self.buyInShipments:GetChecked() == true);
 	openAura.salesman.physDesc = self.physDesc:GetValue();
-	openAura.salesman.buyRate = self.buyRate:GetValue();
-	openAura.salesman.stock = self.stock:GetValue();
+	openAura.salesman.buyRate = math.Round( self.buyRate:GetValue() ); -- gmod13 patch
+	openAura.salesman.stock = math.Round( self.stock:GetValue() ); -- gmod13 patch
 	openAura.salesman.model = self.model:GetValue();
-	openAura.salesman.cash = self.cash:GetValue();
+	openAura.salesman.cash = math.Round( self.cash:GetValue() ); -- gmod13 patch
 	
 	local priceScale = self.priceScale:GetValue();
 	openAura.salesman.priceScale = tonumber(priceScale) or 1;
@@ -390,7 +390,7 @@ function PANEL:Init()
 	
 	self.spawnIcon:SetModel(model, skin);
 	self.spawnIcon:SetToolTip("");
-	self.spawnIcon:SetIconSize(32);
+	self.spawnIcon:SetSize(32, 32); -- gmod13 patch
 end;
 
 -- Called each frame.

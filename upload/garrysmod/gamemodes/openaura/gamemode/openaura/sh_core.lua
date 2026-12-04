@@ -1531,6 +1531,7 @@ else
 							menu.Panels[#menu.Panels] = nil;
 							
 							table.insert(menu.Panels, 1, panel);
+							panel:MoveToBack(); -- gmod13 patch
 						end;
 						
 						if (arguments.toolTip) then
@@ -2704,7 +2705,7 @@ else
 	
 	-- A function to draw some door text.
 	function openAura:DrawDoorText(entity, eyePos, eyeAngles, font, nameColor, textColor)
-		local r, g, b, a = entity:GetColor();
+		local r, g, b, a = entity:GetColor():Unpack(); -- gmod13 patch
 		
 		if ( a > 0 and !entity:IsEffectActive(EF_NODRAW) ) then
 			local doorData = self.entity:CalculateDoorTextPosition(entity);
@@ -3169,7 +3170,7 @@ end;
 
 -- A function to derive from Sandbox.
 function openAura:DeriveFromSandbox()
-	DeriveGamemode("Sandbox");
+	DeriveGamemode("sandbox"); -- gmod13 patch
 
 	if (!self.IsSandboxDerived) then
 		GM = {Folder = "gamemodes/sandbox"};

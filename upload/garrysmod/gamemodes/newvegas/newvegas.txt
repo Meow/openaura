@@ -1,0 +1,7 @@
+"newvegas"
+{
+	"base"		"openaura"
+	"title"		"New Vegas"
+	"maps"		""
+	"menusystem"	"1"
+}

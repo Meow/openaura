@@ -6,7 +6,7 @@
 COMMAND = openAura.command:New();
 COMMAND.tip = "Dispatch a message to all characters.";
 COMMAND.text = "<string Text>";
-COMMAND.flags = CMD_DEFAULT | CMD_FALLENOVER;
+COMMAND.flags = bit.bor(CMD_DEFAULT, CMD_FALLENOVER); -- gmod13 patch
 COMMAND.arguments = 1;
 
 -- Called when the command has been run.
@@ -35,7 +35,7 @@ openAura.command:Register(COMMAND, "Dispatch");
 COMMAND = openAura.command:New();
 COMMAND.tip = "Broadcast a message to all characters.";
 COMMAND.text = "<string Text>";
-COMMAND.flags = CMD_DEFAULT | CMD_FALLENOVER;
+COMMAND.flags = bit.bor(CMD_DEFAULT, CMD_FALLENOVER); -- gmod13 patch
 COMMAND.arguments = 1;
 
 -- Called when the command has been run.
@@ -60,7 +60,7 @@ openAura.command:Register(COMMAND, "Broadcast");
 COMMAND = openAura.command:New();
 COMMAND.tip = "Request assistance from Civil Protection.";
 COMMAND.text = "<string Text>";
-COMMAND.flags = CMD_DEFAULT | CMD_DEATHCODE;
+COMMAND.flags = bit.bor(CMD_DEFAULT, CMD_DEATHCODE); -- gmod13 patch
 COMMAND.arguments = 1;
 
 -- Called when the command has been run.

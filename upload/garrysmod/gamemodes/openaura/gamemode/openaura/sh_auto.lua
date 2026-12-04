@@ -30,7 +30,7 @@ openAura:IncludeDirectory("openaura/gamemode/openaura/config/");
 
 if (SERVER) then
 	openAura.plugin.unloaded = openAura:RestoreSchemaData("plugins");
-		fileio.Write( openAura:SetupFullDirectory("lua/autorun/client/openaura.lua"), [[UNLOADED_PLUGINS = "]]..glon.encode(openAura.plugin.unloaded)..[[";]] );
+		fileio.Write( openAura:SetupFullDirectory("lua/autorun/client/openaura.lua"), string.format("UNLOADED_PLUGINS = %q;", glon.encode(openAura.plugin.unloaded)) ); -- gmod13 patch
 	AddCSLuaFile("autorun/client/openaura.lua");
 elseif (UNLOADED_PLUGINS) then
 	openAura.plugin.unloaded = glon.decode(UNLOADED_PLUGINS);

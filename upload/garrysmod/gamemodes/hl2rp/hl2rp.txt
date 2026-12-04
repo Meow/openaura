@@ -1,0 +1,7 @@
+"hl2rp"
+{
+	"base"		"openaura"
+	"title"		"HL2 RP"
+	"maps"		""
+	"menusystem"	"1"
+}

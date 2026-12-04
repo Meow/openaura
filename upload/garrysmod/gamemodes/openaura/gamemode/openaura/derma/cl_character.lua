@@ -411,7 +411,7 @@ function PANEL:Init()
 	
 	self.spawnIcon = vgui.Create("SpawnIcon", self);
 	self.spawnIcon:SetModel("");
-	self.spawnIcon:SetIconSize(48);
+	self.spawnIcon:SetSize(48, 48); -- gmod13 patch
 	
 	self.useButton = vgui.Create("DImageButton", self);
 	self.useButton:SetToolTip("Use this character.");
@@ -726,7 +726,7 @@ function PANEL:Init()
 			local attributeTable = v.attributeTable;
 			
 			if (attributeTable) then
-				self.info.attributes[attributeTable.uniqueID] = v:GetValue();
+				self.info.attributes[attributeTable.uniqueID] = math.Round( v:GetValue() ); -- gmod13 patch
 			end;
 		end;
 		
@@ -748,11 +748,11 @@ function PANEL:Init()
 			
 			-- Called when the number wang value has changed.
 			numSlider.OnValueChanged = function(numSlider, value)
-				local pointsUsed = value;
+				local pointsUsed = math.Round(value); -- gmod13 patch
 				
 				for k2, v2 in ipairs(sliderPanels) do
 					if (v2 != numSlider) then
-						pointsUsed = pointsUsed + v2:GetValue();
+						pointsUsed = pointsUsed + math.Round( v2:GetValue() ); -- gmod13 patch
 					end;
 				end;
 				
@@ -1194,8 +1194,8 @@ function PANEL:Init()
 	
 	if (#factions > 1) then
 		self.settingsForm:Help("The faction defines the overall character and can most likely be unchanged.");
-		self.factionMultiChoice = self.settingsForm:MultiChoice("Faction");
-		self.factionMultiChoice:SetEditable(false);
+		self.factionMultiChoice = self.settingsForm:ComboBox("Faction"); -- gmod13 patch
+		-- self.factionMultiChoice:SetEditable(false); -- gmod13 patch
 		
 		-- Called when an option is selected.
 		self.factionMultiChoice.OnSelect = function(multiChoice, index, value, data)
@@ -1204,8 +1204,8 @@ function PANEL:Init()
 					if ( IsValid(self.genderMultiChoice) ) then
 						self.genderMultiChoice:Clear();
 					else
-						self.genderMultiChoice = self.settingsForm:MultiChoice("Gender");
-						self.genderMultiChoice:SetEditable(false);
+						self.genderMultiChoice = self.settingsForm:ComboBox("Gender"); -- gmod13 patch
+						-- self.genderMultiChoice:SetEditable(false); -- gmod13 patch
 					end;
 					
 					if (v.singleGender) then
@@ -1224,8 +1224,8 @@ function PANEL:Init()
 	elseif (#factions == 1) then
 		for k, v in pairs(openAura.faction.stored) do
 			if ( v.name == factions[1] ) then
-				self.genderMultiChoice = self.settingsForm:MultiChoice("Gender");
-				self.genderMultiChoice:SetEditable(false);
+				self.genderMultiChoice = self.settingsForm:ComboBox("Gender"); -- gmod13 patch
+				-- self.genderMultiChoice:SetEditable(false); -- gmod13 patch
 				
 				if (v.singleGender) then
 					self.genderMultiChoice:AddChoice(v.singleGender);
@@ -1253,10 +1253,10 @@ function PANEL:Init()
 	function self.continueButton.DoClick(button)
 		if ( IsValid(self.genderMultiChoice) ) then
 			local faction = forcedFaction;
-			local gender = self.genderMultiChoice.TextEntry:GetValue();
+			local gender = self.genderMultiChoice:GetText(); -- gmod13 patch
 			
 			if (!faction and self.factionMultiChoice) then
-				faction = self.factionMultiChoice.TextEntry:GetValue();
+				faction = self.factionMultiChoice:GetText(); -- gmod13 patch
 			end;
 			
 			for k, v in pairs(openAura.faction.stored) do

@@ -66,6 +66,7 @@ if (CLIENT) then
 				local info = self:GetKeyInfo(k);
 				local numSlider = self.colorModForm:NumSlider(info.name, nil, info.minimum, info.maximum, info.decimals);
 				numSlider.OnValueChanged = function(numSlider, value)
+					value = math.Round(value, info.decimals); -- gmod13 patch
 					if ( value != openAura.OverrideColorMod[k] ) then
 						local timerName = "Color Set: "..k;
 						

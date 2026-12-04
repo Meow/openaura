@@ -2,8 +2,10 @@
 -- `require('openaura_core')` at the top of its `init.lua`: it makes the `GM` table of the schema the
 -- `openAura` global, derives the schema from the OpenAura gamemode, defines the gamemode functions
 -- the framework expects from the module and the `openAuth` table the framework calls. It makes no
--- network requests, has no licensing checks, and `openAuth.LoadDLC` refuses the encoded chunks of
--- the gamemode that end or hang the server or run remote commands.
+-- network requests and has no licensing checks. `openAuth.LoadDLC` runs a readable, patched copy from
+-- `lua/openauth_dlc/` in place of the encoded chunks of the gamemode that end or hang the server or
+-- run remote commands, and refuses unknown chunks that do. It also loads the modules that stand in
+-- for the parts of Garry's Mod 12 the framework needs, and creates the database and its tables.
 -- ```
 -- require('openaura_core')
 -- ```
@@ -14,6 +16,14 @@ openAuth = {}
 
 --- The version of the authentication module, as `openAura:GetAuthVersion` reports it.
 local auth_version = 3
+
+--- The patched copies `openAuth.LoadDLC` runs in place of encoded chunks, by the SHA-256 of the
+-- decoded chunk: the licensing timers with their kill switches commented out, and the remote
+-- console command commented out.
+local patched_chunks = {
+  ['7bae31ad61b9d9940e7638d45bcd3848d5eb03648616d880c2464b0f3d828462'] = 'openauth_dlc/sv_auto_line3005.lua',
+  ['3daece9e9762bca27816b201d346a2efc8015681fb24429718dea26ae80c702b'] = 'openauth_dlc/sv_auto_line3844.lua'
+}
 
 --- Plain-text markers of the encoded chunks `openAuth.LoadDLC` refuses to run: the remote console
 -- command, and the licensing timers that end the server process or hang it in an endless loop.
@@ -63,11 +73,19 @@ function openAuth.decode(encoded)
   return table.concat(bytes)
 end
 
---- Decodes an encoded chunk and runs it as `openAuth_loadDLC`. A chunk that contains a refused
--- marker is reported in the console and not run.
+--- Decodes an encoded chunk and runs it as `openAuth_loadDLC`, or runs its patched copy when it has
+-- one. A chunk without one that contains a refused marker is reported in the console and not run.
 -- @param encoded [String]
 function openAuth.LoadDLC(encoded)
   local source = openAuth.decode(encoded)
+  local patched = patched_chunks[util.SHA256(source)]
+
+  if patched then
+    include(patched)
+
+    return
+  end
+
   local marker = find_refused_marker(source)
 
   if marker then
@@ -85,17 +103,110 @@ function openAuth.EnableTick()
 end
 
 do
+  local function quote_identifier(name)
+    return '`'..string.gsub(name, '`', '``')..'`'
+  end
+
+  local function run_query(database, sql)
+    local query = database:query(sql)
+
+    query:start()
+    query:wait()
+
+    local error_message = query:error()
+
+    if error_message and error_message != '' then
+      MsgN('[openAuth] '..error_message..' in the query: '..sql)
+
+      return false
+    end
+
+    return true
+  end
+
+  local function create_database(host, username, password, database_name)
+    if !pcall(require, 'mysqloo') or !mysqloo then
+      return false
+    end
+
+    local database = mysqloo.connect(host, username, password, '', 3306)
+
+    database:connect()
+    database:wait()
+
+    if database:status() != mysqloo.DATABASE_CONNECTED then
+      return false
+    end
+
+    run_query(database, 'CREATE DATABASE IF NOT EXISTS '..quote_identifier(database_name))
+    database:disconnect(true)
+
+    return true
+  end
+
+  local function create_tables(config)
+    local characters_table = quote_identifier(config:Get('mysql_characters_table'):Get())
+    local players_table = quote_identifier(config:Get('mysql_players_table'):Get())
+
+    run_query(tmysql.database, 'CREATE TABLE IF NOT EXISTS '..characters_table..[[ (
+  `_Key` smallint(11) unsigned NOT NULL AUTO_INCREMENT,
+  `_Data` text NOT NULL,
+  `_Name` varchar(150) NOT NULL,
+  `_Ammo` text NOT NULL,
+  `_Cash` varchar(150) NOT NULL,
+  `_Model` varchar(250) NOT NULL,
+  `_Flags` text NOT NULL,
+  `_Schema` text NOT NULL,
+  `_Gender` varchar(50) NOT NULL,
+  `_Faction` varchar(50) NOT NULL,
+  `_SteamID` varchar(60) NOT NULL,
+  `_SteamName` varchar(150) NOT NULL,
+  `_Inventory` text NOT NULL,
+  `_OnNextLoad` text NOT NULL,
+  `_Attributes` text NOT NULL,
+  `_LastPlayed` varchar(50) NOT NULL,
+  `_TimeCreated` varchar(50) NOT NULL,
+  `_CharacterID` varchar(50) NOT NULL,
+  `_RecognisedNames` text NOT NULL,
+  PRIMARY KEY (`_Key`)
+) ENGINE=MyISAM DEFAULT CHARSET=latin1 AUTO_INCREMENT=1]])
+
+    run_query(tmysql.database, 'CREATE TABLE IF NOT EXISTS '..players_table..[[ (
+  `_Key` smallint(11) unsigned NOT NULL AUTO_INCREMENT,
+  `_Data` text NOT NULL,
+  `_Schema` text NOT NULL,
+  `_SteamID` varchar(60) NOT NULL,
+  `_Donations` text NOT NULL,
+  `_UserGroup` text NOT NULL,
+  `_IPAddress` varchar(50) NOT NULL,
+  `_SteamName` varchar(150) NOT NULL,
+  `_OnNextPlay` text NOT NULL,
+  `_LastPlayed` varchar(50) NOT NULL,
+  `_TimeJoined` varchar(50) NOT NULL,
+  PRIMARY KEY (`_Key`)
+) ENGINE=MyISAM DEFAULT CHARSET=latin1 AUTO_INCREMENT=1]])
+  end
+
   local function connect_database(config)
-    local success = pcall(
-      tmysql.initialize,
-      config:Get('mysql_host'):Get(),
-      config:Get('mysql_username'):Get(),
-      config:Get('mysql_password'):Get(),
-      config:Get('mysql_database'):Get(),
-      3306, 6, 6
-    )
+    local host = config:Get('mysql_host'):Get()
+    local username = config:Get('mysql_username'):Get()
+    local password = config:Get('mysql_password'):Get()
+    local database_name = config:Get('mysql_database'):Get()
+
+    if !create_database(host, username, password, database_name) then
+      MsgN('[openAuth] Could not connect to the MySQL server at '..host..'.')
+      openAura.NoMySQL = true
+
+      return
+    end
+
+    local success = pcall(tmysql.initialize, host, username, password, database_name, 3306, 6, 6)
 
     openAura.NoMySQL = !success
+
+    if success then
+      create_tables(config)
+    end
   end
 
   local function restore_time(date_info, default_days, use_local_time)
@@ -168,7 +279,6 @@ do
       openAura.plugin:Call('OpenAuraConfigInitialized', key, value.value)
     end
 
-    RunConsoleCommand('sv_usermessage_maxsize', '1024')
     openAura.plugin:Call('OpenAuraInitialized')
     openAura:LoadBans()
 
@@ -182,6 +292,15 @@ if openAura == nil then
   openAura = GM
   openAura.AuthVersion = auth_version
 
+  require('glon')
+  require('openaura_compat')
+  require('openaura_net')
+
+  AddCSLuaFile('includes/modules/glon.lua')
+  AddCSLuaFile('includes/modules/openaura_compat.lua')
+  AddCSLuaFile('includes/modules/openaura_net.lua')
+  AddCSLuaFile('includes/modules/nfs.lua')
+  AddCSLuaFile('includes/modules/cable.lua')
   AddCSLuaFile(string.gsub(GM.Folder, '^gamemodes/', '')..'/gamemode/cl_init.lua')
   DeriveGamemode('openaura')
 end
@@ -264,9 +383,10 @@ end
 hook.OpenAuraCall = hook.Call
 
 --- Runs a hook through the plugins of the framework first, with `openAura` as the gamemode when none
--- is given, and through the hook library when no plugin returns a value. Damage hooks go through
--- `openAura:DoEntityTakeDamageHook`, disconnects of invalid players are dropped, encoded chunks
--- pass through preprocessing unchanged and `~` in chat becomes a double quote.
+-- is given, and through the hook library when no plugin returns a value. Damage hooks get the
+-- arguments of Garry's Mod 12 (entity, inflictor, attacker, amount, damage info) and go through
+-- `openAura:DoEntityTakeDamageHook`, disconnects of invalid players are dropped and `~` in chat
+-- becomes a double quote.
 -- @param name [String]
 -- @param gamemode [Map]
 -- @param ... [Vararg the arguments of the hook]
@@ -279,16 +399,18 @@ function hook.Call(name, gamemode, ...)
     gamemode = openAura
   end
 
+  if name == 'EntityTakeDamage' and type(arguments[2]) == 'CTakeDamageInfo' then
+    local damage_info = arguments[2]
+
+    arguments = { arguments[1], damage_info:GetInflictor(), damage_info:GetAttacker(), damage_info:GetDamage(), damage_info }
+  end
+
   if name == 'EntityTakeDamage' and openAura:DoEntityTakeDamageHook(gamemode, arguments) then
     return
   end
 
   if name == 'PlayerDisconnected' and !IsValid(arguments[1]) then
     return
-  end
-
-  if name == 'Lua_Preprocess' and arguments[1] == 'openAuth_loadDLC' then
-    return arguments[3]
   end
 
   if name == 'PlayerSay' then

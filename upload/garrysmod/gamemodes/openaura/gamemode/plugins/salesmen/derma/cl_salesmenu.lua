@@ -219,7 +219,7 @@ function PANEL:Init()
 	
 	self.spawnIcon:SetModel(model, skin);
 	self.spawnIcon:SetToolTip("");
-	self.spawnIcon:SetIconSize(32);
+	self.spawnIcon:SetSize(32, 32); -- gmod13 patch
 end;
 
 -- Called each frame.

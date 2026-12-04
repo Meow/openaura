@@ -9,7 +9,7 @@ local glowMaterial = Material("sprites/glow04_noz");
 
 -- Called when the entity should draw.
 function ENT:Draw()
-	local r, g, b, a = self:GetColor();
+	local r, g, b, a = self:GetColor():Unpack(); -- gmod13 patch
 	local rationTime = self:GetDTFloat("ration");
 	local flashTime = self:GetDTFloat("flash");
 	local position = self:GetPos();

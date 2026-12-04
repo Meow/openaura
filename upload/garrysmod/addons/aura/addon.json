@@ -1,0 +1,7 @@
+{
+	"title": "OpenAura Weapons",
+	"description": "RealCS-based weapons, effects, models, materials and fonts shipped with OpenAura.",
+	"type": "weapon",
+	"tags": [ "roleplay", "realism" ],
+	"ignore": [ "*.sw.vtx" ]
+}

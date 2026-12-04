@@ -248,7 +248,7 @@ function PANEL:Init()
 	
 	self.spawnIcon:SetModel(customData.model, customData.skin);
 	self.spawnIcon:SetToolTip(toolTip);
-	self.spawnIcon:SetIconSize(32);
+	self.spawnIcon:SetSize(32, 32); -- gmod13 patch
 end;
 
 -- Called each frame.
@@ -303,7 +303,7 @@ function PANEL:Init()
 				
 				RunConsoleCommand( "aura", "InvAction", self.itemTable.uniqueID, string.lower(customFunction) );
 				
-				spawnIcon.animPress:Start(0.2);
+				-- spawnIcon.animPress:Start(0.2); -- gmod13 patch
 				
 				return;
 			end;
@@ -318,7 +318,7 @@ function PANEL:Init()
 				openAura:RunCommand("InvAction", self.itemTable.uniqueID, "use");
 			end;
 			
-			spawnIcon.animPress:Start(0.2);
+			-- spawnIcon.animPress:Start(0.2); -- gmod13 patch
 		end;
 	end;
 	
@@ -415,7 +415,7 @@ function PANEL:Init()
 	
 	self.spawnIcon:SetModel(model, skin);
 	self.spawnIcon:SetToolTip("");
-	self.spawnIcon:SetIconSize(32);
+	self.spawnIcon:SetSize(32, 32); -- gmod13 patch
 end;
 
 -- Called each frame.

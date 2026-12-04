@@ -28,6 +28,8 @@ function openAura.theme:CopySkin()
 			for k, v in pairs(self.active.skin) do
 				skinTable[k] = v;
 			end;
+			
+			skinTable:RefreshColours(); -- gmod13 patch
 		end;
 		
 		derma.RefreshSkins();

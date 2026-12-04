@@ -1,0 +1,7 @@
+"cidertwo"
+{
+	"base"		"openaura"
+	"title"		"Cider Two"
+	"maps"		""
+	"menusystem"	"1"
+}

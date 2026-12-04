@@ -56,8 +56,8 @@ function PANEL:Init()
 	
 	if (openAura.door:GetOwner() == openAura.Client) then
 		if ( openAura.door:IsParent() ) then
-			self.multiChoice = self.settingsForm:MultiChoice("What parent access options to use.");
-			self.multiChoice:SetEditable(false);
+			self.multiChoice = self.settingsForm:ComboBox("What parent access options to use."); -- gmod13 patch
+			-- self.multiChoice:SetEditable(false); -- gmod13 patch
 			self.multiChoice:AddChoice("Share access to all children.");
 			self.multiChoice:AddChoice("Seperate access between children.");
 			
@@ -76,8 +76,8 @@ function PANEL:Init()
 				end;
 			end;
 			
-			self.parentText = self.settingsForm:MultiChoice("What parent text options to use.");
-			self.parentText:SetEditable(false);
+			self.parentText = self.settingsForm:ComboBox("What parent text options to use."); -- gmod13 patch
+			-- self.parentText:SetEditable(false); -- gmod13 patch
 			self.parentText:AddChoice("Share text to all children.");
 			self.parentText:AddChoice("Seperate text between children.");
 			

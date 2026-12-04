@@ -202,7 +202,7 @@ local OUTLINE_MATERIAL = Material("white_outline");
 
 -- A function to draw a basic outline.
 function openAura.schema:DrawBasicOutline(entity, forceColor, throughWalls)
-	local r, g, b, a = entity:GetColor();
+	local r, g, b, a = entity:GetColor():Unpack(); -- gmod13 patch
 	local outlineColor = forceColor or Color(255, 0, 255, 255);
 	
 	if (throughWalls) then

@@ -31,7 +31,7 @@ function ENT:Initialize()
 	self:SetSolid(SOLID_BBOX);
 	self:SetMoveType(MOVETYPE_STEP);
 	
-	self:CapabilitiesAdd(CAP_MOVE_GROUND | CAP_ANIMATEDFACE | CAP_TURN_HEAD | CAP_USE_SHOT_REGULATOR | CAP_AIM_GUN);
+	self:CapabilitiesAdd(bit.bor(CAP_MOVE_GROUND, CAP_ANIMATEDFACE, CAP_TURN_HEAD, CAP_USE_SHOT_REGULATOR, CAP_AIM_GUN)); -- gmod13 patch
 	
 	self:SetMaxYawSpeed(5000);
 	self:SetHealth( math.random(20, 40) );

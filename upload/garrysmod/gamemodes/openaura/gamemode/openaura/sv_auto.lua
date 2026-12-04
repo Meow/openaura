@@ -72,7 +72,7 @@ resource.AddFile("models/humans/male_ss.mdl");
 resource.AddFile("models/police_ss.ani");
 resource.AddFile("models/police_ss.mdl");
 
-CreateConVar("npc_thinknow", 1);
+-- CreateConVar("npc_thinknow", 1); -- gmod13 patch
 
 AddCSLuaFile("sh_core.lua");
 AddCSLuaFile("sh_enums.lua");
@@ -1073,7 +1073,7 @@ end;
 -- Called when a player's shared variables should be set.
 function openAura:PlayerSetSharedVars(player, curTime)
 	local weaponClass = self.player:GetWeaponClass(player);
-	local r, g, b, a = player:GetColor();
+	local r, g, b, a = player:GetColor():Unpack(); -- gmod13 patch
 	local drunk = self.player:GetDrunk(player);
 	
 	player:HandleAttributeProgress(curTime);

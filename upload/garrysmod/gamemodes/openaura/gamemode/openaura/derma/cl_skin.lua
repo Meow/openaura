@@ -135,6 +135,8 @@ function SKIN:LayoutFrame(panel)
 	panel.btnClose:SetSize(18, 18);
 	panel.lblTitle:SetPos(8, 2);
 	panel.lblTitle:SetSize(panel:GetWide() - 25, 20);
+	panel.btnMaxim:SetVisible(false); -- gmod13 patch
+	panel.btnMinim:SetVisible(false);
 end;
 
 -- Called when a button is painted.
@@ -146,7 +148,7 @@ function SKIN:PaintButton(panel)
 
 		if ( panel:GetDisabled() ) then
 			color = self.controlColorDark;
-		elseif ( panel.Depressed or panel:GetSelected() ) then
+		elseif ( panel.Depressed or panel.m_bSelected ) then -- gmod13 patch
 			color = self.controlColorActive;
 		elseif (panel.Hovered) then
 			color = self.controlColorHighlight;
@@ -177,7 +179,7 @@ end;
 
 -- Called when a panel is painted.
 function SKIN:PaintPanel(panel)
-	if (panel.m_bPaintBackground) then
+	if (panel.m_bBackground) then -- gmod13 patch
 		local w, h = panel:GetSize();
 		
 		self:DrawGenericBackground(0, 0, w, h, panel.m_bgColor or self.panelTransback);
@@ -280,7 +282,7 @@ end;
 function SKIN:LayoutMenu(panel)
 	local w = panel:GetMinimumWidth()
 	
-	for k, v in pairs(panel.Panels) do
+	for k, v in pairs( panel:GetCanvas():GetChildren() ) do -- gmod13 patch
 		v:PerformLayout(); w = math.max( w, v:GetWide() );
 	end;
 
@@ -288,7 +290,7 @@ function SKIN:LayoutMenu(panel)
 	
 	local y = 0
 	
-	for k, v in pairs(panel.Panels) do
+	for k, v in pairs( panel:GetCanvas():GetChildren() ) do -- gmod13 patch
 		v:SetWide(w);
 		v:SetPos(0, y);
 		v:InvalidateLayout(true);
@@ -301,6 +303,8 @@ end;
 
 -- Called when a menu option is painted.
 function SKIN:PaintMenuOption(panel)
+	self:SchemeMenuOption(panel); -- gmod13 patch
+	
 	if (panel.m_bBackground and panel.Hovered) then
 		local color = nil;
 
@@ -617,12 +621,16 @@ function SKIN:PaintCheckBox(panel)
 	surface.DrawRect(w - 2, 1, 1, 1);
 	surface.DrawRect(1, h - 2, 1, 1);
 	surface.DrawRect(w - 2, h - 2, 1, 1);
+	
+	if ( panel:GetChecked() ) then -- gmod13 patch
+		draw.SimpleText("a", "Marlett", w / 2, h / 2, Color(0, 0, 0, 255), 1, 1);
+	end;
 end;
 
 -- Called when a checkbox is schemed.
 function SKIN:SchemeCheckBox(panel)
 	panel:SetTextColor( Color(0, 0, 0, 255) );
-	DSysButton.ApplySchemeSettings(panel);
+	DLabel.ApplySchemeSettings(panel); -- gmod13 patch
 end;
 
 -- Called when a slider is painted.
@@ -732,20 +740,20 @@ function SKIN:PaintTooltip(panel)
 			local bgColor = Color(0, 0, 0, (255 / i) * 0.3);
 
 			self:DrawGenericBackground(borderSize, borderSize, w, h, bgColor);
-			panel:DrawArrow(borderSize, borderSize);
+			-- panel:DrawArrow(borderSize, borderSize); -- gmod13 patch
 			self:DrawGenericBackground(-borderSize, borderSize, w, h, bgColor);
-			panel:DrawArrow(-borderSize, borderSize);
+			-- panel:DrawArrow(-borderSize, borderSize); -- gmod13 patch
 			self:DrawGenericBackground(borderSize, -borderSize, w, h, bgColor);
-			panel:DrawArrow(borderSize, -borderSize);
+			-- panel:DrawArrow(borderSize, -borderSize); -- gmod13 patch
 			self:DrawGenericBackground(-borderSize, -borderSize, w, h, bgColor);
-			panel:DrawArrow(-borderSize, -borderSize);
+			-- panel:DrawArrow(-borderSize, -borderSize); -- gmod13 patch
 		end;
 
 		draw.RoundedBox(4, 0, 0, w, h, self.toolTip);
-		panel:DrawArrow(0, 0);
+		-- panel:DrawArrow(0, 0); -- gmod13 patch
 		
-		panel.Contents:SetTextColor( Color(0, 0, 0, 255) );
-		panel.Contents:SetExpensiveShadow( 1, Color(255, 255, 255, 255) );
+		panel:SetTextColor( Color(0, 0, 0, 255) ); -- gmod13 patch
+		panel:SetExpensiveShadow( 1, Color(255, 255, 255, 255) ); -- gmod13 patch
 	DisableClipping(false);
 end;
 
@@ -774,5 +782,48 @@ function SKIN:LayoutVoiceNotify(panel)
 	panel.LabelName:SizeToContents();
 	panel.LabelName:CenterVertical();
 end;
+
+function SKIN:PaintComboBox(panel, w, h) -- gmod13 patch
+	panel:SetFGColor(self.colTextEntryText);
+	
+	return derma.GetNamedSkin("Default").PaintComboBox(self, panel, w, h);
+end;
+
+function SKIN:RefreshColours() -- gmod13 patch
+	local colours = table.Copy( derma.GetNamedSkin("Default").Colours );
+	local labelColor = Color(200, 200, 200, 255);
+	
+	colours.Window.TitleActive = labelColor;
+	colours.Window.TitleInactive = labelColor;
+	
+	colours.Button.Normal = self.colButtonText;
+	colours.Button.Hover = self.colButtonText;
+	colours.Button.Down = self.colButtonText;
+	colours.Button.Disabled = self.colButtonTextDisabled;
+	
+	colours.Tab.Active.Normal = self.colTabText;
+	colours.Tab.Active.Hover = self.colTabText;
+	colours.Tab.Active.Down = self.colTabText;
+	colours.Tab.Active.Disabled = self.colTabText;
+	colours.Tab.Inactive.Normal = self.colTabTextInactive;
+	colours.Tab.Inactive.Hover = self.colTabTextInactive;
+	colours.Tab.Inactive.Down = self.colTabTextInactive;
+	colours.Tab.Inactive.Disabled = self.colTabTextInactive;
+	
+	colours.Label.Default = labelColor;
+	colours.Label.Dark = labelColor;
+	colours.Label.Bright = self.textBright;
+	
+	colours.Tree.Normal = labelColor;
+	colours.Tree.Hover = labelColor;
+	colours.Tree.Selected = labelColor;
+	
+	colours.Category.Header = self.colCategoryText;
+	colours.Category.Header_Closed = self.colCategoryTextInactive;
+	
+	self.Colours = colours;
+end;
+
+SKIN:RefreshColours(); -- gmod13 patch
 
 derma.DefineSkin("OpenAura", "Made for the OpenAura framework.", SKIN);

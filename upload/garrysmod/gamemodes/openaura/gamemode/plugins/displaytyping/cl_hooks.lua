@@ -30,7 +30,7 @@ function PLUGIN:PostPlayerDraw(player)
 		if (player:GetPos():Distance( openAura.Client:GetPos() ) <= fadeDistance) then
 			if ( player:Alive() and !player:IsRagdolled(RAGDOLL_FALLENOVER) ) then
 				if (player:InVehicle() or player:GetMoveType() != MOVETYPE_NOCLIP) then
-					local r, g, b, a = player:GetColor();
+					local r, g, b, a = player:GetColor():Unpack(); -- gmod13 patch
 					local curTime = UnPredictedCurTime();
 					
 					if (player:GetMaterial() != "sprites/heatwave" and a != 0) then

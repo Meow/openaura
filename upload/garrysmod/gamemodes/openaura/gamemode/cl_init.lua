@@ -8,4 +8,5 @@ if (!openAura) then
 end;
 
 require("glon"); require("json");
+require("openaura_compat"); require("openaura_net"); -- gmod13 patch
 include("openaura/cl_auto.lua");

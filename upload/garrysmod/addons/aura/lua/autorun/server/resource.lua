@@ -8,3 +8,4 @@ resource.AddFile("materials/models/items/aurarounds.vtf");
 resource.AddFile("materials/models/items/aurarounds.vmt");
 resource.AddFile("models/items/aurarounds.mdl");
 resource.AddFile("models/items/aurabox.mdl");
+resource.AddFile("resource/fonts/cs.ttf"); -- gmod13 patch

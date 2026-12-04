@@ -8,3 +8,4 @@ resource.AddFile("materials/models/items/boxzrounds.vtf");
 resource.AddFile("materials/models/items/boxzrounds.vmt");
 resource.AddFile("models/items/boxzrounds.mdl");
 resource.AddFile("models/items/redammo.mdl");
+resource.AddFile("resource/fonts/cs.ttf"); -- gmod13 patch

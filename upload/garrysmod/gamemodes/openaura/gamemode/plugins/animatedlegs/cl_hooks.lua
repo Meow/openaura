@@ -42,7 +42,7 @@ function PLUGIN:RenderScreenspaceEffects()
 				end;
 			end;
 			
-			self.RenderColor.r, self.RenderColor.g, self.RenderColor.b, self.RenderColor.a = openAura.Client:GetColor();
+			self.RenderColor.r, self.RenderColor.g, self.RenderColor.b, self.RenderColor.a = openAura.Client:GetColor():Unpack(); -- gmod13 patch
 			
 			render.EnableClipping(true);
 			render.PushCustomClipPlane( self.ClipVector, self.ClipVector:Dot( EyePos() ) );

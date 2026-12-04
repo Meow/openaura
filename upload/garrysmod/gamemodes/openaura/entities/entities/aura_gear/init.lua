@@ -65,8 +65,8 @@ function ENT:Think()
 	local player = self:GetPlayer();
 	
 	if ( IsValid(player) and self:GetShouldExist(player) ) then
-		local pr, pg, pb, pa = player:GetColor();
-		local er, eg, eb, ea = self:GetColor();
+		local pr, pg, pb, pa = player:GetColor():Unpack(); -- gmod13 patch
+		local er, eg, eb, ea = self:GetColor():Unpack(); -- gmod13 patch
 		
 		if ( !self:GetIsVisible(player) ) then
 			self:SetColor(255, 255, 255, 0);

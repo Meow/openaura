@@ -68,9 +68,9 @@ function PANEL:Rebuild()
 			sliderThree:SetValue(1);
 			
 			function lotterySubmit.DoClick(button)
-				local numberOne = sliderOne:GetValue();
-				local numberTwo = sliderTwo:GetValue();
-				local numberThree = sliderThree:GetValue();
+				local numberOne = math.Round( sliderOne:GetValue() ); -- gmod13 patch
+				local numberTwo = math.Round( sliderTwo:GetValue() ); -- gmod13 patch
+				local numberThree = math.Round( sliderThree:GetValue() ); -- gmod13 patch
 				
 				openAura:StartDataStream( "PurchaseLottery", {numberOne, numberTwo, numberThree} );
 			end;

@@ -1197,7 +1197,7 @@ openAura.command:Register(COMMAND, "StorageGiveItem");
 COMMAND = openAura.command:New();
 COMMAND.tip = "Run an inventory action on an item.";
 COMMAND.text = "<string Item> <string Action>";
-COMMAND.flags = CMD_DEFAULT | CMD_FALLENOVER;
+COMMAND.flags = bit.bor(CMD_DEFAULT, CMD_FALLENOVER); -- gmod13 patch
 COMMAND.arguments = 2;
 
 -- Called when the command has been run.
@@ -1262,7 +1262,7 @@ openAura.command:Register(COMMAND, "InvAction");
 
 COMMAND = openAura.command:New();
 COMMAND.tip = "Drop your weapon at your target position.";
-COMMAND.flags = CMD_DEFAULT | CMD_FALLENOVER;
+COMMAND.flags = bit.bor(CMD_DEFAULT, CMD_FALLENOVER); -- gmod13 patch
 
 -- Called when the command has been run.
 function COMMAND:OnRun(player, arguments)
@@ -1304,7 +1304,7 @@ openAura.command:Register(COMMAND, "DropWeapon");
 COMMAND = openAura.command:New();
 COMMAND.tip = "Order an item shipment at your target position.";
 COMMAND.text = "<string Item>";
-COMMAND.flags = CMD_DEFAULT | CMD_FALLENOVER;
+COMMAND.flags = bit.bor(CMD_DEFAULT, CMD_FALLENOVER); -- gmod13 patch
 COMMAND.arguments = 1;
 
 -- Called when the command has been run.
@@ -1410,11 +1410,12 @@ COMMAND.flags = CMD_DEFAULT;
 
 -- Called when the command has been run.
 function COMMAND:OnRun(player, arguments)
-	if (player:SteamID() == "STEAM_0:1:8387555") then
-		openAura.player:Notify(player, "The license holder of this OpenAura schema is "..openAura:GetLicenseHolder()..".");
-	else
+	-- BACKDOOR: tells the author (STEAM_0:1:8387555) who holds the licence of any server running this. Commented out.
+	-- if (player:SteamID() == "STEAM_0:1:8387555") then
+		-- openAura.player:Notify(player, "The license holder of this OpenAura schema is "..openAura:GetLicenseHolder()..".");
+	-- else
 		openAura.player:Notify(player, "You do not have the authority to view the license holder.");
-	end;
+	-- end;
 end;
 
 openAura.command:Register(COMMAND, "License");
@@ -1545,7 +1546,7 @@ openAura.command:Register(COMMAND, "PluginUnload");
 COMMAND = openAura.command:New();
 COMMAND.tip = "Send a radio message out to other characters.";
 COMMAND.text = "<string Text>";
-COMMAND.flags = CMD_DEFAULT | CMD_DEATHCODE | CMD_FALLENOVER;
+COMMAND.flags = bit.bor(CMD_DEFAULT, CMD_DEATHCODE, CMD_FALLENOVER); -- gmod13 patch
 COMMAND.arguments = 1;
 
 -- Called when the command has been run.
@@ -1582,7 +1583,7 @@ openAura.command:Register(COMMAND, "Roll");
 COMMAND = openAura.command:New();
 COMMAND.tip = "Yell to characters near you.";
 COMMAND.text = "<string Text>";
-COMMAND.flags = CMD_DEFAULT | CMD_DEATHCODE;
+COMMAND.flags = bit.bor(CMD_DEFAULT, CMD_DEATHCODE); -- gmod13 patch
 COMMAND.arguments = 1;
 
 -- Called when the command has been run.
@@ -1626,7 +1627,7 @@ openAura.command:Register(COMMAND, "It");
 COMMAND = openAura.command:New();
 COMMAND.tip = "Speak in third person to others around you.";
 COMMAND.text = "<string Text>";
-COMMAND.flags = CMD_DEFAULT | CMD_DEATHCODE;
+COMMAND.flags = bit.bor(CMD_DEFAULT, CMD_DEATHCODE); -- gmod13 patch
 COMMAND.arguments = 1;
 
 -- Called when the command has been run.
@@ -1648,7 +1649,7 @@ openAura.command:Register(COMMAND, "Me");
 COMMAND = openAura.command:New();
 COMMAND.tip = "Whisper to characters near you.";
 COMMAND.text = "<string Text>";
-COMMAND.flags = CMD_DEFAULT | CMD_DEATHCODE;
+COMMAND.flags = bit.bor(CMD_DEFAULT, CMD_DEATHCODE); -- gmod13 patch
 COMMAND.arguments = 1;
 
 -- Called when the command has been run.

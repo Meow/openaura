@@ -24,7 +24,7 @@ end;
 function ITEM:OnDrawModel(itemEntity)
 	local curTime = CurTime();
 	local sineWave = math.max(math.abs(math.sin(curTime) * 32), 16);
-	local r, g, b, a = itemEntity:GetColor();
+	local r, g, b, a = itemEntity:GetColor():Unpack(); -- gmod13 patch
 	
 	cam.Start3D( EyePos(), EyeAngles() );
 		render.SuppressEngineLighting(true);

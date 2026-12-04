@@ -16,7 +16,7 @@ end;
 function PLUGIN:PlayerThink(player, curTime, infoTable)
 	if (!player:InVehicle() and !player:IsRagdolled() and !player:IsBeingHeld()
 	and player:Alive() and player:GetMoveType() == MOVETYPE_NOCLIP) then
-		local r, g, b, a = player:GetColor();
+		local r, g, b, a = player:GetColor():Unpack(); -- gmod13 patch
 		
 		player:DrawWorldModel(false);
 		player:DrawShadow(false);

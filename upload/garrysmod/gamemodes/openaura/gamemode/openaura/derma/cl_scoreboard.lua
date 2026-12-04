@@ -181,7 +181,7 @@ function PANEL:Init()
 		if (info.doesRecognise) then
 			self.spawnIcon = vgui.Create("SpawnIcon", self);
 			self.spawnIcon:SetModel(info.model, info.skin);
-			self.spawnIcon:SetIconSize(30);
+			self.spawnIcon:SetSize(30, 30); -- gmod13 patch
 		else
 			self.spawnIcon = vgui.Create("DImageButton", self);
 			self.spawnIcon:SetImage("openaura/unknown");

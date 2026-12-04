@@ -11,7 +11,7 @@ local glowMaterial = Material("sprites/glow04_noz");
 function ENT:Draw()
 	self:DrawModel();
 	
-	local r, g, b, a = self:GetColor();
+	local r, g, b, a = self:GetColor():Unpack(); -- gmod13 patch
 	local flashTime = self:GetDTFloat("flash");
 	local glowColor = Color(0, 255, 0, a);
 	local position = self:GetPos();

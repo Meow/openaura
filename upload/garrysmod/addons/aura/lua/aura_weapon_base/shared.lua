@@ -20,8 +20,8 @@ else
 	SWEP.SlotPos = 1;
 	SWEP.Author	= "kurozael";
 	
-	surface.CreateFont("csd", ScreenScale(40), 500, true, true, "CSKillIcons");
-	surface.CreateFont("cs", ScreenScale(60), 500, true, true, "AuraWeaponIcons");
+	surface.CreateFont("CSKillIcons", {font = "csd", size = ScreenScale(40), weight = 500, antialias = true, additive = true}); -- gmod13 patch
+	surface.CreateFont("AuraWeaponIcons", {font = "cs", size = ScreenScale(60), weight = 500, antialias = true, additive = true}); -- gmod13 patch
 	
 	killicon.AddFont( SWEP.Classname, "CSKillIcons", SWEP.IconLetter, Color(255, 225, 0, 255) );
 end
@@ -263,7 +263,7 @@ function SWEP:ConeStuff(rcs_think)
 	if not self.Owner:IsOnGround() then --if you are jumping
 		cone = cone + 0.2
 		self.Crosshairsize = 0.06 --set crosshair size accordingly
-	elseif self.Owner:KeyDown(IN_FORWARD | IN_BACK | IN_MOVELEFT | IN_MOVERIGHT) then --if you are moving
+	elseif self.Owner:KeyDown(bit.bor(IN_FORWARD, IN_BACK, IN_MOVELEFT, IN_MOVERIGHT)) then --if you are moving -- gmod13 patch
 		if self.IncreasesSpread then
 			cone = cone + 0.05
 		end
@@ -425,7 +425,7 @@ function SWEP:CSShootBullet( dmmg, recoil, amount, spread )
 	
 	-- Set some information.
 	rcsbul1.Callback = function(attacker, bulletTrace, damageInfo)
-		if ( !ValidEntity(bulletTrace.Entity) or (bulletTrace.Entity:GetClass() != "prop_vehicle_jeep"
+		if ( !IsValid(bulletTrace.Entity) or (bulletTrace.Entity:GetClass() != "prop_vehicle_jeep" -- gmod13 patch
 		and bulletTrace.Entity:GetClass() != "prop_vehicle_airboat") ) then
 			if ( !bulletTrace.Entity:IsPlayer() and !bulletTrace.Entity:IsNPC() ) then
 				newBullets[#newBullets + 1] = bulletTrace;
@@ -452,7 +452,7 @@ function SWEP:CSShootBullet( dmmg, recoil, amount, spread )
 		
 		-- Check if a statement is true.
 		if (v.MatType == MAT_CONCRETE or v.MatType == MAT_METAL) then
-			if ( ValidEntity(v.Entity) ) then
+			if ( IsValid(v.Entity) ) then -- gmod13 patch
 				distance = 16;
 			else
 				distance = 12;
@@ -588,7 +588,7 @@ function SWEP:CSShootBullet( dmmg, recoil, amount, spread )
 	
 	if ( self.Owner:IsNPC() ) then return end --pointless for NPCs to have recoil, and they don't know how to reload either
 	self.Owner:ViewPunch( Angle( -3*recoil, math.random(-recoil, recoil), math.random(-3*recoil, 3*recoil) ) );
-	if ( (SinglePlayer() && SERVER) || CLIENT ) then
+	if ( (game.SinglePlayer() && SERVER) || CLIENT ) then -- gmod13 patch
 		self.Weapon:SetNetworkedFloat( "LastShootTime", CurTime() )
 	end
 	if self:Clip1() <= 1 then timer.Simple( self.Primary.Delay, function() self:OtherReload() end) end
@@ -754,7 +754,7 @@ function SWEP:Think()
 	self:ConeStuff(true)
 	local double = false
 	if needstoreload then self:OtherReload() end
-	if self.Owner:KeyDown(IN_FORWARD | IN_BACK | IN_MOVELEFT | IN_MOVERIGHT) and self.Owner:KeyDown(IN_SPEED) then
+	if self.Owner:KeyDown(bit.bor(IN_FORWARD, IN_BACK, IN_MOVELEFT, IN_MOVERIGHT)) and self.Owner:KeyDown(IN_SPEED) then -- gmod13 patch
 		if self.Owner:Crouching() then
 			self.Weapon:SetNetworkedInt("sprinting", 0)
 		else
@@ -837,7 +837,7 @@ function SWEP:ShootEffects()
 	
 	local shell = EffectData()
 	shell:SetEntity(self.Weapon)
-	shell:SetAttachment("2")
+	shell:SetAttachment(2) -- gmod13 patch
 	local model = "aura_shelleject";
 	if (self.Primary.Ammo == "buckshot") then
 		model = model.."_shotgun";

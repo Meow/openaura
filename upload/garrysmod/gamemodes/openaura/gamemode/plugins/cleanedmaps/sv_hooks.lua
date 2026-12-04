@@ -73,7 +73,7 @@ function PLUGIN:InitPostEntity()
 		end;
 	end;
 	
-	for k, v in ipairs(ents.FindInSphere(position), 512) do
+	for k, v in ipairs(ents.FindInSphere(position, 0), 512) do -- gmod13 patch
 		if (v:GetModel() == "models/props_interiors/vendingmachinesoda01a.mdl") then
 			v:Remove();
 		end;

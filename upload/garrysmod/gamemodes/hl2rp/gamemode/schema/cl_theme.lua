@@ -158,6 +158,8 @@ function THEME.skin:LayoutFrame(panel)
 	panel.btnClose:SetSize(18, 18);
 	panel.lblTitle:SetPos(8, 2);
 	panel.lblTitle:SetSize(panel:GetWide() - 25, 20);
+	panel.btnMaxim:SetVisible(false); -- gmod13 patch
+	panel.btnMinim:SetVisible(false);
 end;
 
 -- Called when a form is schemed.
@@ -274,7 +276,7 @@ function THEME.skin:PaintButton(panel)
 		
 		if ( panel:GetDisabled() ) then
 			color = self.controlColorDark;
-		elseif ( panel.Depressed or panel:GetSelected() ) then
+		elseif ( panel.Depressed or panel.m_bSelected ) then -- gmod13 patch
 			color = Color(255, 255, 255, 255);
 			textColor = Color(0, 0, 0, 255);
 		elseif (panel.Hovered) then

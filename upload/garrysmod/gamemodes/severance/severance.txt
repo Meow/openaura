@@ -1,0 +1,7 @@
+"severance"
+{
+	"base"		"openaura"
+	"title"		"Severance"
+	"maps"		""
+	"menusystem"	"1"
+}

@@ -1,0 +1,7 @@
+"phasefour"
+{
+	"base"		"openaura"
+	"title"		"Phase Four"
+	"maps"		""
+	"menusystem"	"1"
+}

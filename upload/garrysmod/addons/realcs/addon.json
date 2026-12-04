@@ -1,0 +1,7 @@
+{
+	"title": "RealCS",
+	"description": "Weapons made to replicate those on Counter-Strike: Source.",
+	"type": "weapon",
+	"tags": [ "realism" ],
+	"ignore": [ "info.txt", "*.sw.vtx" ]
+}

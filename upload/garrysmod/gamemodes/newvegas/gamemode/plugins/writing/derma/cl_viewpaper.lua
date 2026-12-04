@@ -53,7 +53,7 @@ function PANEL:Populate(text)
 	self.label = vgui.Create("DLabel");
 	
 	self.label:SetAutoStretchVertical(true);
-	self.label:SetTextColorHovered(colorWhite);
+	-- self.label:SetTextColorHovered(colorWhite); -- gmod13 patch
 	self.label:SetTextColor(colorWhite);
 	self.label:SetWrap(true)
 	self.label:SetText(text);

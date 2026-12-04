@@ -14,9 +14,9 @@ CMD_RAGDOLLED = 16;
 CMD_VEHICLE = 32;
 CMD_DEAD = 64;
 
-CMD_DEFAULT = CMD_DEAD | CMD_KNOCKEDOUT;
-CMD_HEAVY = CMD_DEAD | CMD_RAGDOLLED;
-CMD_ALL = CMD_DEAD | CMD_VEHICLE | CMD_RAGDOLLED;
+CMD_DEFAULT = bit.bor(CMD_DEAD, CMD_KNOCKEDOUT); -- gmod13 patch
+CMD_HEAVY = bit.bor(CMD_DEAD, CMD_RAGDOLLED); -- gmod13 patch
+CMD_ALL = bit.bor(CMD_DEAD, CMD_VEHICLE, CMD_RAGDOLLED); -- gmod13 patch
 
 -- A function to get a new command.
 function openAura.command:New()
@@ -95,28 +95,28 @@ if (SERVER) then
 								local flags = commandTable.flags;
 								
 								if ( openAura.player:GetDeathCode(player, true) ) then
-									if (flags & CMD_DEATHCODE == 0) then
+									if (bit.band(flags, CMD_DEATHCODE) == 0) then -- gmod13 patch
 										openAura.player:TakeDeathCode(player);
 									end;
 								end;
 								
-								if ( (flags & CMD_DEAD > 0) and !player:Alive() ) then
+								if ( (bit.band(flags, CMD_DEAD) > 0) and !player:Alive() ) then -- gmod13 patch
 									if (!player.deathCodeAuthenticated) then
 										openAura.player:Notify(player, "You don't have permission to do this right now!");
 									end; return;
-								elseif ( (flags & CMD_VEHICLE > 0) and player:InVehicle() ) then
+								elseif ( (bit.band(flags, CMD_VEHICLE) > 0) and player:InVehicle() ) then -- gmod13 patch
 									if (!player.deathCodeAuthenticated) then
 										openAura.player:Notify(player, "You don't have permission to do this right now!");
 									end; return;
-								elseif (flags & CMD_RAGDOLLED > 0 and player:IsRagdolled() ) then
+								elseif (bit.band(flags, CMD_RAGDOLLED) > 0 and player:IsRagdolled() ) then -- gmod13 patch
 									if (!player.deathCodeAuthenticated) then
 										openAura.player:Notify(player, "You don't have permission to do this right now!");
 									end; return;
-								elseif (flags & CMD_FALLENOVER > 0 and player:GetRagdollState() == RAGDOLL_FALLENOVER) then
+								elseif (bit.band(flags, CMD_FALLENOVER) > 0 and player:GetRagdollState() == RAGDOLL_FALLENOVER) then -- gmod13 patch
 									if (!player.deathCodeAuthenticated) then
 										openAura.player:Notify(player, "You don't have permission to do this right now!");
 									end; return;
-								elseif (flags & CMD_KNOCKEDOUT > 0 and player:GetRagdollState() == RAGDOLL_KNOCKEDOUT) then
+								elseif (bit.band(flags, CMD_KNOCKEDOUT) > 0 and player:GetRagdollState() == RAGDOLL_KNOCKEDOUT) then -- gmod13 patch
 									if (!player.deathCodeAuthenticated) then
 										openAura.player:Notify(player, "You don't have permission to do this right now!");
 									end; return;

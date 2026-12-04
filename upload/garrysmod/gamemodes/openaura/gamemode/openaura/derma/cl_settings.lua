@@ -73,8 +73,8 @@ function PANEL:Rebuild()
 				if (v2.class == "numberSlider") then
 					panel = form:NumSlider(v2.text, v2.conVar, v2.minimum, v2.maximum, v2.decimals);
 				elseif (v2.class == "multiChoice") then
-					panel = form:MultiChoice(v2.text, v2.conVar);
-					panel:SetEditable(false);
+					panel = form:ComboBox(v2.text, v2.conVar); -- gmod13 patch
+					-- panel:SetEditable(false); -- gmod13 patch
 					
 					for k3, v3 in ipairs(v2.options) do
 						panel:AddChoice(v3);

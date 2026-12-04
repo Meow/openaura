@@ -26,7 +26,7 @@ end;
 -- Called when the entity should draw.
 function ENT:Draw()
 	local playerEyePos = openAura.Client:EyePos();
-	local r, g, b, a = self:GetColor();
+	local r, g, b, a = self:GetColor():Unpack(); -- gmod13 patch
 	local modelScale = Vector();
 	local itemTable = self:GetItem();
 	local eyePos = EyePos();

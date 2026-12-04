@@ -1,0 +1,7 @@
+"aperture"
+{
+	"base"		"openaura"
+	"title"		"Aperture"
+	"maps"		""
+	"menusystem"	"1"
+}

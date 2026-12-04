@@ -129,9 +129,7 @@ end;
 
 -- A function to clear the nodes.
 function PANEL:ClearNodes()
-	for k, v in pairs(self.treeNode.Items) do
-		if ( IsValid(v) ) then v:Remove(); end;
-	end;
+	self.treeNode:Clear(); -- gmod13 patch
 	
 	self.treeNode.m_pSelectedItem = nil;
 	self.treeNode.Items = {};

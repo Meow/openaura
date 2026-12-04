@@ -83,7 +83,7 @@ if (CLIENT) then
 					function okayButton.DoClick(okayButton)
 						openAura:StartDataStream( "ModeratorCfgSet", {
 							key = self.activeKey.name,
-							value = numSlider:GetValue(),
+							value = math.Round(numSlider:GetValue(), adminValues.decimals), -- gmod13 patch
 							useMap = mapEntry:GetValue()
 						} );
 					end;

@@ -59,13 +59,13 @@ function PANEL:Populate()
 	
 	for k, v in pairs(questions) do
 		if (ScrW() < 1024) then
-			local panel = vgui.Create("DMultiChoice", self.questionsForm);
+			local panel = vgui.Create("DComboBox", self.questionsForm); -- gmod13 patch
 			local help = self.questionsForm:Help(v[2].question);
 			local key = v[1];
 			
 			self.questionsForm:AddItem(panel);
 			
-			panel:SetEditable(false);
+			-- panel:SetEditable(false); -- gmod13 patch
 			panel.Stretch = true;
 			
 			-- Called when an option is selected.
@@ -77,10 +77,10 @@ function PANEL:Populate()
 				panel:AddChoice(v2);
 			end;
 		else
-			local panel = self.questionsForm:MultiChoice(v[2].question);
+			local panel = self.questionsForm:ComboBox(v[2].question); -- gmod13 patch
 			local key = v[1];
 			
-			panel:SetEditable(false);
+			-- panel:SetEditable(false); -- gmod13 patch
 			panel.Stretch = true;
 			
 			-- Called when an option is selected.

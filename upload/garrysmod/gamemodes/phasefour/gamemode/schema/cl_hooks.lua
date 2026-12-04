@@ -296,7 +296,7 @@ end;
 function openAura.schema:OpenAuraGeneratorEntityDraw(entity, forceColor)
 	local curTime = CurTime();
 	local sineWave = math.max(math.abs(math.sin(curTime) * 32), 16);
-	local r, g, b, a = entity:GetColor();
+	local r, g, b, a = entity:GetColor():Unpack(); -- gmod13 patch
 	local outlineColor = forceColor or Color(255, 0, 255, 255);
 	
 	if (entity:GetClass() == "aura_rationproducer") then
@@ -351,7 +351,7 @@ end;
 function openAura.schema:OpenAuraItemEntityDraw(itemTable, entity)
 	local curTime = CurTime();
 	local sineWave = math.max(math.abs(math.sin(curTime) * 32), 16);
-	local r, g, b, a = entity:GetColor();
+	local r, g, b, a = entity:GetColor():Unpack(); -- gmod13 patch
 	local outlineColor = Color(255, 0, 0, 255);
 	
 	if (itemTable.category == "Consumables" or itemTable.category == "Alcohol") then
