@@ -1,7 +1,7 @@
 "VertexLitGeneric"
 {
 	// Original shader: VertexLitTexture
-	"$basetexture"	"models\Zombie_Classic/ted_facemap"
+	"$basetexture"	"models/zed/male/ted_facemap" // gmod13 patch
 	//"$Bumpmap"	"models\Zombie_Classic/ted_facemap_normal"
 	"$halflambert" 1
 }

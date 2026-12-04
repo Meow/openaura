@@ -1,6 +1,6 @@
 "UnlitGeneric" 
 { 
-	"$basetexture"		"vgui/entities/rbx_zombie" 
+	"$basetexture"		"vgui/entities/aura_zombie" // gmod13 patch 
 	"$vertexcolor" 		1 
 	"$vertexalpha" 		1 
 	"$nolod" 			1 

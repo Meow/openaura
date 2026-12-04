@@ -1,6 +1,6 @@
 "VertexLitGeneric"
 {
 	"$basetexture" "Models/nukacola/nuka2"
-	"$bumpmap"     "models/nukacola/glass_normal"
+	// "$bumpmap"     "models/nukacola/glass_normal" // gmod13 patch
 	"$selfillum" 1
 }

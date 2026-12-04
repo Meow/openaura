@@ -2,7 +2,7 @@
 {
 	// Original shader: VertexLitTexture
 	"$basetexture" "Models/nukacola/glass"
-	"$bumpmap"     "models/nukacola/glass_normal"
+	// "$bumpmap"     "models/nukacola/glass_normal" // gmod13 patch
 	"$surfaceprop" "glass"
 	"$envmap" "env_cubemap"
 	"$envmaptint" "[ .5 .5 .5]"

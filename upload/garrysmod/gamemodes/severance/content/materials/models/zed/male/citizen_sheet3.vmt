@@ -1,7 +1,7 @@
 "VertexLitGeneric"
 {
 	// Original shader: VertexLitTexture
-	"$basetexture" "models\Zombie_Classic/citizen_sheet3"
+	"$basetexture" "models/zed/male/citizen_sheet3" // gmod13 patch
 	"$halflambert" 1
 
 }

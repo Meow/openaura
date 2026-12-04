@@ -1,4 +1,4 @@
 "VertexLitGeneric"
 {
-	"$baseTexture" "models\/spraycan3"
+	"$baseTexture" "models/spraycan3" // gmod13 patch
 }

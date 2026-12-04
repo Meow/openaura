@@ -15,16 +15,8 @@ resource.AddFile("models/tacoma2.mdl");
 openAura.hint:Add("Horn", "Some vehicles have a horn, if it does you can honk it by pressing 'reload'.");
 openAura.hint:Add("Vehicle", "Set the physical description of your vehicle by using the command $command_prefix$vehiclephysdesc.");
 
-for k, v in pairs( _file.Find("../materials/models/props_vehicles/car002a_01.*") ) do
-	resource.AddFile("materials/models/props_vehicles/"..v);
-end;
-
-for k, v in pairs( _file.Find("../materials/models/props/de_tides/truck001c_01.*") ) do
-	resource.AddFile("materials/models/props/de_tides/"..v);
-end;
-
-for k, v in pairs( _file.Find("../materials/models/props/de_tides/trucktires.*") ) do
-	resource.AddFile("materials/models/props/de_tides/"..v);
+for k, v in pairs( _file.Find("../materials/models/openaura/c2veh/*.*") ) do -- gmod13 patch
+	resource.AddFile("materials/models/openaura/c2veh/"..v); -- gmod13 patch
 end;
 
 for k, v in pairs( _file.Find("../materials/models/ill_hanger/vehicles/*.*") ) do

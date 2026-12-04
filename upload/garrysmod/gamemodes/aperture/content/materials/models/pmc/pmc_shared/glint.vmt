@@ -1,0 +1,5 @@
+// gmod13 patch
+"Patch"
+{
+	"include" "materials/models/humans/male/glint.vmt"
+}

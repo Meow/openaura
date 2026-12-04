@@ -1,5 +1,5 @@
 "VertexLitGeneric"
 {
-	"$baseTexture" "models/Zombie_Classic/corpse1"
+	"$baseTexture" "models/zed/male/corpse1" // gmod13 patch
 	"$model" 1
 }

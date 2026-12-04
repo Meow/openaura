@@ -3,21 +3,21 @@ lol
 lol
 --]]
 
-for k, v in pairs( file.Find("../materials/decals/flesh/blood*") ) do
-	resource.AddFile("materials/decals/flesh/"..v);
-end;
+-- for k, v in pairs( file.Find("../materials/decals/flesh/blood*") ) do -- gmod13 patch
+-- 	resource.AddFile("materials/decals/flesh/"..v); -- gmod13 patch
+-- end; -- gmod13 patch
 
-for k, v in pairs( file.Find("../materials/decals/blood*") ) do
-	resource.AddFile("materials/decals/"..v);
-end;
+-- for k, v in pairs( file.Find("../materials/decals/blood*") ) do -- gmod13 patch
+-- 	resource.AddFile("materials/decals/"..v); -- gmod13 patch
+-- end; -- gmod13 patch
 
-for k, v in pairs( file.Find("../materials/effects/blood*") ) do
-	resource.AddFile("materials/effects/"..v);
-end;
+-- for k, v in pairs( file.Find("../materials/effects/blood*") ) do -- gmod13 patch
+-- 	resource.AddFile("materials/effects/"..v); -- gmod13 patch
+-- end; -- gmod13 patch
 
-for k, v in pairs( file.Find("../materials/sprites/blood*") ) do
-	resource.AddFile("materials/sprites/"..v);
-end;
+-- for k, v in pairs( file.Find("../materials/sprites/blood*") ) do -- gmod13 patch
+-- 	resource.AddFile("materials/sprites/"..v); -- gmod13 patch
+-- end; -- gmod13 patch
 
 for k, v in pairs( file.Find("../materials/openaura/limbs/*.*") ) do
 	resource.AddFile("materials/openaura/limbs/"..v);
