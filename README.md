@@ -20,6 +20,10 @@ OpenAuth is reproduced as pure Lua module, minus the backdoors and the actual "a
 - `sourcenet3` is shimmed via a pure-Lua replacement that reproduces some of its behavior
 - `gm_auth` is shimmed by a pure-Lua replacement that implements its functions
 
+## Docker
+
+The "docker" folder holds a Docker Compose setup that runs a Garry's Mod dedicated server with OpenAura and a MariaDB database for it. See [docker/README.md](docker/README.md).
+
 ## License
 
 Since the original was released [here](https://github.com/kurozael/project-archive) under MIT, this project is also released under MIT.

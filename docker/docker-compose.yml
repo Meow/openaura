@@ -1,0 +1,67 @@
+# OpenAura (HL2RP schema) on a Garry's Mod dedicated server, with MariaDB.
+#
+#   docker compose up -d --build
+#   docker compose logs -f gmod
+#   docker attach openaura-gmod-1      (server console; detach with Ctrl-P Ctrl-Q)
+#
+# Settings come from the environment or a .env file next to this one (see
+# .env.example). OpenAura creates its tables on first start.
+
+name: openaura
+
+services:
+  gmod:
+    build:
+      context: .
+      additional_contexts:
+        openaura: ${OPENAURA_UPLOAD:-../upload}
+      args:
+        UID: ${UID:-1000}
+    image: openaura-gmod:latest
+    init: true
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      GAMEMODE: ${GAMEMODE:-hl2rp}
+      MAP: ${MAP:-gm_construct}
+      MAXPLAYERS: ${MAXPLAYERS:-16}
+      PORT: ${PORT:-27015}
+      SERVER_NAME: ${SERVER_NAME:-OpenAura HL2RP}
+      GSLT: ${GSLT:-}
+      RCON_PASSWORD: ${RCON_PASSWORD:-}
+      OWNER_STEAMID: ${OWNER_STEAMID:-STEAM_0:0:0000000}
+      MYSQL_HOST: db
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-openaura}
+      MYSQL_USERNAME: ${MYSQL_USERNAME:-openaura}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-openaura}
+    ports:
+      - "${PORT:-27015}:${PORT:-27015}/udp"
+      - "${PORT:-27015}:${PORT:-27015}/tcp"
+    volumes:
+      - settings:/home/steam/gmod/garrysmod/settings/openaura
+      - data:/home/steam/gmod/garrysmod/data
+    stdin_open: true
+    tty: true
+    restart: unless-stopped
+
+  db:
+    image: mariadb:11.8
+    environment:
+      MARIADB_DATABASE: ${MYSQL_DATABASE:-openaura}
+      MARIADB_USER: ${MYSQL_USERNAME:-openaura}
+      MARIADB_PASSWORD: ${MYSQL_PASSWORD:-openaura}
+      MARIADB_RANDOM_ROOT_PASSWORD: "1"
+    volumes:
+      - db:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+    restart: unless-stopped
+
+volumes:
+  settings:
+  data:
+  db:
