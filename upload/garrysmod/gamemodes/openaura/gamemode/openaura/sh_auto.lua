@@ -25,7 +25,7 @@ _player, _team, _file = player, team, file;
 openAura:DeriveFromSandbox();
 openAura:IncludeDirectory("openaura/gamemode/openaura/libraries/");
 openAura:IncludeDirectory("openaura/gamemode/openaura/directory/");
-openAura:IncludeDirectory("openaura/gamemode/openaura/moderator/");
+openAura:IncludeDirectory("openaura/gamemode/openaura/aurawatch/"); -- gmod13 patch
 openAura:IncludeDirectory("openaura/gamemode/openaura/config/");
 
 if (SERVER) then

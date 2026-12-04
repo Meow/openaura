@@ -60,7 +60,7 @@ openAura.option:SetKey("format_singular_cash", "$%a");
 openAura.option:SetKey("format_cash", "$%a");
 openAura.option:SetKey("name_attributes", "Attributes");
 openAura.option:SetKey("name_attribute", "Attribute");
-openAura.option:SetKey("name_moderator", "Moderator");
+openAura.option:SetKey("name_moderator", "AuraWatch"); -- gmod13 patch
 openAura.option:SetKey("name_directory", "Directory");
 openAura.option:SetKey("name_inventory", "Inventory");
 openAura.option:SetKey("name_business", "Business");

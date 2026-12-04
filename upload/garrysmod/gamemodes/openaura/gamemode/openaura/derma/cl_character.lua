@@ -741,6 +741,8 @@ function PANEL:Init()
 		return a.name < b.name;
 	end);
 	
+	local updatingSliders = false; -- gmod13 patch
+	
 	for k, v in pairs(attributes) do
 		if (v.characterScreen) then
 			local numSlider = self.attributesForm:NumSlider(v.name, nil, 0, math.min(v.maximum, maximumPoints), 0);
@@ -748,6 +750,8 @@ function PANEL:Init()
 			
 			-- Called when the number wang value has changed.
 			numSlider.OnValueChanged = function(numSlider, value)
+				if (updatingSliders) then return; end; -- gmod13 patch
+				
 				local pointsUsed = math.Round(value); -- gmod13 patch
 				
 				for k2, v2 in ipairs(sliderPanels) do
@@ -756,11 +760,15 @@ function PANEL:Init()
 					end;
 				end;
 				
+				updatingSliders = true; -- gmod13 patch
+				
 				for k2, v2 in ipairs(sliderPanels) do
 					if (v2 != numSlider) then
 						v2:SetMax( math.Clamp(maximumPoints - pointsUsed, 0, maximumPoints) );
 					end;
 				end;
+				
+				updatingSliders = false; -- gmod13 patch
 			end;
 			
 			sliderPanels[index] = numSlider;

@@ -25,6 +25,12 @@ end;
 
 -- A function to show a directory category.
 function PANEL:ShowCategory(category)
+	if (self.htmlPanel.openedURL) then -- gmod13 patch
+		self.htmlPanel:Remove(); -- gmod13 patch
+		self.htmlPanel = vgui.Create("HTML", self); -- gmod13 patch
+		self:InvalidateLayout(true); -- gmod13 patch
+	end; -- gmod13 patch
+	
 	if (!category) then
 		local masterFormatting = openAura.directory:GetMasterFormatting();
 		local finalCode = [[
@@ -122,6 +128,7 @@ function PANEL:ShowCategory(category)
 				self.htmlPanel:SetHTML(finalCode);
 			else
 				self.htmlPanel:OpenURL(categoryTable.pageData);
+				self.htmlPanel.openedURL = true; -- gmod13 patch
 			end;
 		end;
 	end;

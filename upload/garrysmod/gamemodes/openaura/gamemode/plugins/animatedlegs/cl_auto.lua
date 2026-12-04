@@ -58,12 +58,12 @@ openAura:IncludePrefixed("sh_auto.lua");
 function PLUGIN:ShouldDrawLegs()
 	return IsValid(self.legsEntity) and openAura.Client:Alive()
 	and self:CheckDrawVehicle() and GetViewEntity() == openAura.Client
-	and !openAura.Client:ShouldDrawLocalPlayer() and !openAura.Client:GetObserverTarget();
+	and !openAura.Client:ShouldDrawLocalPlayer() and !IsValid( openAura.Client:GetObserverTarget() ); -- gmod13 patch
 end;
 
 -- A function to check if a vehicle should be drawn.
 function PLUGIN:CheckDrawVehicle()
-	return openAura.Client:InVehicle() and !gmod_vehicle_viewmode:GetBool() or !openAura.Client:InVehicle();
+	return openAura.Client:InVehicle() and !openAura.Client:GetVehicle():GetThirdPersonMode() or !openAura.Client:InVehicle(); -- gmod13 patch
 end;
 
 -- A function to create the legs.

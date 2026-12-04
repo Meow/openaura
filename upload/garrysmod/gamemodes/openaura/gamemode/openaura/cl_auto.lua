@@ -2347,7 +2347,7 @@ function openAura:PostDrawBackgroundBlurs()
 	
 	local panelInfo = self.CurrentFactionSelected;
 	
-	if (panelInfo and IsValid( panelInfo[1] ) and panelInfo[1]:IsVisible() ) then
+	if (panelInfo and IsValid( panelInfo[1] ) and panelInfo[1]:IsVisible() and IsValid( panelInfo[1]:GetParent() ) and panelInfo[1]:GetParent():IsVisible() ) then -- gmod13 patch
 		local factionTable = self.faction:Get( panelInfo[2] );
 		
 		if (factionTable and factionTable.material) then

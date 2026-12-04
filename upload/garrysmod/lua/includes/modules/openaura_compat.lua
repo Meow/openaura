@@ -119,6 +119,17 @@ for _, kind in ipairs({ 'Int', 'Float', 'Bool', 'String', 'Entity', 'Vector', 'A
   end
 end
 
+local player_meta = FindMetaTable('Player')
+local anim_restart_gesture = player_meta.AnimRestartGesture
+
+function player_meta:AnimRestartGesture(slot, activity, ...)
+  if activity == nil then
+    return
+  end
+
+  return anim_restart_gesture(self, slot, activity, ...)
+end
+
 if CLIENT then
   local set_model_scale = entity_meta.SetModelScale
 
@@ -183,7 +194,6 @@ local effect_data_meta = FindMetaTable('CEffectData')
 effect_data_meta.SetAngle = effect_data_meta.SetAngle or effect_data_meta.SetAngles
 effect_data_meta.GetAngle = effect_data_meta.GetAngle or effect_data_meta.GetAngles
 
-local player_meta = FindMetaTable('Player')
 player_meta.SnapEyeAngles = player_meta.SnapEyeAngles or player_meta.SetEyeAngles
 
 local function ignore()
@@ -215,6 +225,62 @@ if CLIENT then
     material_meta['SetMaterial'..kind] = material_meta['SetMaterial'..kind] or material_meta['Set'..kind]
   end
 
+  local function add_bone_callback(entity)
+    entity:AddCallback('BuildBonePositions', function(this, bone_count)
+      local build_bone_positions = this.BuildBonePositions
+
+      if isfunction(build_bone_positions) then
+        build_bone_positions(this, bone_count, this:GetPhysicsObjectCount())
+      end
+    end)
+  end
+
+  hook.Add('OnEntityCreated', 'openaura_compat_bones', function(entity)
+    if isfunction(entity.BuildBonePositions) then
+      add_bone_callback(entity)
+    end
+  end)
+
+  local clientside_model = ClientsideModel
+
+  function ClientsideModel(...)
+    local entity = clientside_model(...)
+
+    if IsValid(entity) then
+      add_bone_callback(entity)
+    end
+
+    return entity
+  end
+
+  local view_model_frame, view_model_origin, view_model_angles
+
+  hook.Add('PostGamemodeLoaded', 'openaura_compat_view_model', function()
+    local calc_view = GAMEMODE.CalcView
+
+    if !calc_view then return end
+
+    function GAMEMODE:CalcView(...)
+      local view = calc_view(self, ...)
+
+      if istable(view) then
+        view_model_frame = FrameNumber()
+        view_model_origin = view.vm_origin
+        view_model_angles = view.vm_angles
+      end
+
+      return view
+    end
+  end)
+
+  hook.Add('CalcViewModelView', 'openaura_compat_view_model', function(_, _, _, _, origin, angles)
+    if view_model_frame != FrameNumber() or (!view_model_origin and !view_model_angles) then
+      return
+    end
+
+    return view_model_origin or origin, view_model_angles or angles
+  end)
+
   local menu_table = vgui.GetControlTable('DMenu')
   local add_option = menu_table.AddOption
 
@@ -225,6 +291,97 @@ if CLIENT then
     self.Panels[#self.Panels + 1] = option
 
     return option
+  end
+
+  local category_table = vgui.GetControlTable('DCollapsibleCategory')
+  local category_layout = category_table.PerformLayout
+
+  function category_table:PerformLayout(...)
+    local old_tall = self:GetTall()
+    local result = category_layout(self, ...)
+    local parent = self:GetParent()
+    local padding = self.Items and self:GetExpanded() and self:GetPadding()
+
+    if isnumber(padding) then
+      self:SetTall(self:GetTall() + padding)
+    end
+
+    if self:GetTall() != old_tall and IsValid(parent) then
+      parent:InvalidateLayout()
+    end
+
+    return result
+  end
+
+  local size_to_contents_table = vgui.GetControlTable('DSizeToContents')
+  local size_to_contents_layout = size_to_contents_table.PerformLayout
+
+  function size_to_contents_table:PerformLayout(...)
+    local old_tall = self:GetTall()
+    local result = size_to_contents_layout(self, ...)
+    local parent = self:GetParent()
+
+    if self:GetTall() != old_tall and IsValid(parent) then
+      parent:InvalidateLayout()
+    end
+
+    return result
+  end
+
+  local property_sheet_table = vgui.GetControlTable('DPropertySheet')
+  local property_sheet_layout = property_sheet_table.PerformLayout
+  local property_sheet_add_sheet = property_sheet_table.AddSheet
+  local stretch_to_parent = FindMetaTable('Panel').StretchToParent
+
+  function property_sheet_table:PerformLayout(...)
+    local active_tab = self:GetActiveTab()
+    local active_panel = IsValid(active_tab) and active_tab:GetPanel()
+
+    if IsValid(active_panel) then
+      active_panel:SetPos(self:GetPadding(), 20 + self:GetPadding())
+    end
+
+    return property_sheet_layout(self, ...)
+  end
+
+  function property_sheet_table:AddSheet(label, panel, ...)
+    local sheet = property_sheet_add_sheet(self, label, panel, ...)
+
+    if sheet then
+      local property_sheet = self
+
+      function panel:StretchToParent(...)
+        local result = stretch_to_parent(self, ...)
+
+        property_sheet:InvalidateLayout()
+
+        return result
+      end
+    end
+
+    return sheet
+  end
+
+  local form_table = vgui.GetControlTable('DForm')
+  local form_add_item = form_table.AddItem
+
+  function form_table:AddItem(left, right, ...)
+    local result = form_add_item(self, left, right, ...)
+
+    if IsValid(left) and IsValid(right) then
+      local row = left:GetParent()
+      local row_layout = row.PerformLayout
+
+      function row:PerformLayout(...)
+        local padding_left, _, padding_right = self:GetDockPadding()
+
+        left:SetWide(math.floor((self:GetWide() - padding_left - padding_right) * 0.5))
+
+        return row_layout(self, ...)
+      end
+    end
+
+    return result
   end
 
   local spawn_icon_table = vgui.GetControlTable('SpawnIcon')
@@ -256,4 +413,57 @@ if CLIENT then
   end
 
   surface.CreateFont('TabLarge', { font = 'Tahoma', size = 13, weight = 700 })
+
+  local dead_images = {
+    ['http://kurozael.com/openaura/icons/added.gif'] = 'asset://garrysmod/materials/icon16/add.png',
+    ['http://kurozael.com/openaura/icons/fixed.gif'] = 'asset://garrysmod/materials/icon16/wrench.png',
+    ['http://kurozael.com/openaura/icons/removed.gif'] = 'asset://garrysmod/materials/icon16/delete.png',
+    ['http://kurozael.com/openaura/icons/tip.gif'] = 'asset://garrysmod/materials/icon16/lightbulb.png'
+  }
+
+  local panel_meta = FindMetaTable('Panel')
+  local set_html = panel_meta.SetHTML
+
+  function panel_meta:SetHTML(html, ...)
+    if isstring(html) then
+      for url, replacement in pairs(dead_images) do
+        html = string.Replace(html, url, replacement)
+      end
+    end
+
+    return set_html(self, html, ...)
+  end
+
+  local set_expensive_shadow = panel_meta.SetExpensiveShadow
+
+  function panel_meta:SetExpensiveShadow(distance, ...)
+    return set_expensive_shadow(self, distance or 0, ...)
+  end
+
+  local silkicon_renames = {
+    check_on = 'tick',
+    check_off = 'cross'
+  }
+
+  local material = Material
+
+  function Material(name, ...)
+    local icon = isstring(name) and string.match(name, '^gui/silkicons/([%w_]+)$')
+
+    if icon then
+      name = 'icon16/'..(silkicon_renames[icon] or icon)..'.png'
+    end
+
+    return material(name, ...)
+  end
+
+  local vgui_create = vgui.Create
+
+  function vgui.Create(class_name, parent, ...)
+    if parent != nil and !ispanel(parent) then
+      parent = nil
+    end
+
+    return vgui_create(class_name, parent, ...)
+  end
 end

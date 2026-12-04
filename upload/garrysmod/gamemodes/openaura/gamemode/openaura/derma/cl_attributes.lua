@@ -355,6 +355,8 @@ end;
 
 -- Called when the layout should be performed.
 function PANEL:PerformLayout()
+	if (!self.spawnIcon) then return; end; -- gmod13 patch
+	
 	self.spawnIcon:SetPos(1, 1);
 	self.spawnIcon:SetSize(30, 30);
 end;

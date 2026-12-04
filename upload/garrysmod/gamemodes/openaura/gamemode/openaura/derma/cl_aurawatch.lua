@@ -78,7 +78,7 @@ function PANEL:Rebuild()
 				if ( v:HasAccess() ) then
 					moderatorButton:SetButton(true);
 					moderatorButton:SetInfoColor("green");
-					moderatorButton:SetToolTip("Click here to open this Moderator panel.");
+					moderatorButton:SetToolTip("Click here to open this AuraWatch panel."); -- gmod13 patch
 					
 					-- Called when the button is clicked.
 					function moderatorButton.DoClick(button)
@@ -87,7 +87,7 @@ function PANEL:Rebuild()
 					end;
 				else
 					moderatorButton:SetInfoColor("red");
-					moderatorButton:SetToolTip("You do not have access to this Moderator panel.");
+					moderatorButton:SetToolTip("You do not have access to this AuraWatch panel."); -- gmod13 patch
 				end;
 				
 				moderatorButton:SetShowIcon(false);

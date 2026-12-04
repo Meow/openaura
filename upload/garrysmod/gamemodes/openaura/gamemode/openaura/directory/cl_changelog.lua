@@ -27,7 +27,7 @@ local function AddVersion(version, changes)
 			tblValue[1] = TIP;
 		end;
 		
-		tblChanges[#tblChanges + 1] = tblValue;
+		if (tblValue[2]) then tblChanges[#tblChanges + 1] = tblValue; end; -- gmod13 patch
 	end;
 	
 	changelog = changelog..[[

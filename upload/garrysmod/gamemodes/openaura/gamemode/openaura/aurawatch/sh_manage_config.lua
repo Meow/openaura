@@ -42,7 +42,12 @@ if (CLIENT) then
 			self.infoText:SetText("Now you can start to edit the config value, or click another config key.");
 		end;
 		
-		self.comboBox = self.configForm:ComboBox("Key");
+		local comboBoxLabel = vgui.Create("DLabel", self.configForm); -- gmod13 patch
+		comboBoxLabel:SetText("Key"); -- gmod13 patch
+		comboBoxLabel:SetDark(true); -- gmod13 patch
+		self.comboBox = vgui.Create("DListBox", self.configForm); -- gmod13 patch
+		self.comboBox:Dock(TOP); -- gmod13 patch
+		self.configForm:AddItem(comboBoxLabel, self.comboBox); -- gmod13 patch
 		self.comboBox:SetHeight(256);
 		self.comboBox:SetMultiple(false);
 		self:PopulateComboBox();

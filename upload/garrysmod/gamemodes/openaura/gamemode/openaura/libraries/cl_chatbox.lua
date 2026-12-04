@@ -705,7 +705,7 @@ function openAura.chatBox:Paint()
 			end;
 			
 			if (v.icon) then
-				surface.SetTexture( surface.GetTextureID(v.icon) );
+				surface.SetMaterial( Material(v.icon) ); -- gmod13 patch
 				surface.SetDrawColor(255, 255, 255, alpha);
 				surface.DrawTexturedRect(messageX, messageY + (fontHeight / 2) - 8, 16, 16);
 				
